@@ -19,6 +19,7 @@
             <a href="index.html">Home</a>
             <a href="#sprint1">Sprint 1</a>
             <a href="#sprint2">Sprint 2</a>
+            <a href="#sprint3">Sprint 3</a>
         </nav>
     </header>
 
@@ -304,7 +305,8 @@
                         <tr>
                             <td>Speech-to-Text</td>
                             <td>faster-whisper, model <code>base.en</code></td>
-                            <td>Runs locally and is English only. I took a small model because my laptop has no graphics card.</td>
+                            <td>Runs locally and is English only. I took a small model because my laptop has no graphics
+                                card.</td>
                         </tr>
                         <tr>
                             <td>Text-to-Speech</td>
@@ -352,11 +354,11 @@
 
             <div class="devlog-code"><code>model = WhisperModel("base.en", device="cpu", compute_type="int8")
 
-def transcribe(audio):
-    segments, _ = model.transcribe(
-        audio, language="en", beam_size=5, vad_filter=True
-    )
-    return " ".join(segment.text.strip() for segment in segments).strip()</code></div>
+                def transcribe(audio):
+                    segments, _ = model.transcribe(
+                        audio, language="en", beam_size=5, vad_filter=True
+                    )
+                return " ".join(segment.text.strip() for segment in segments).strip()</code></div>
 
             <p>
                 <code>int8</code> makes the model lighter so it runs
@@ -379,13 +381,13 @@ def transcribe(audio):
             </p>
 
             <div class="devlog-code"><code>subprocess.run(
-    [sys.executable, "-m", "piper",
-     "-m", str(model_path),
-     "-f", wav_path,
-     "--length-scale", str(SPEED)],
-    input=text, text=True, check=True,
-)
-subprocess.run(["afplay", wav_path], check=True)</code></div>
+                [sys.executable, "-m", "piper",
+                "-m", str(model_path),
+                "-f", wav_path,
+                "--length-scale", str(SPEED)],
+                input=text, text=True, check=True,
+                )
+                subprocess.run(["afplay", wav_path], check=True)</code></div>
 
             <p>
                 The teddy is for children aged 3 to 7, so I listened
@@ -409,12 +411,12 @@ subprocess.run(["afplay", wav_path], check=True)</code></div>
             </p>
 
             <div class="devlog-code"><code>from ai.llm import ask_teddy, reset_conversation   # existing code, unchanged
-from ai.stt import listen                            # my part
-from ai.tts import speak                             # my part
+                from ai.stt import listen                            # my part
+                from ai.tts import speak                             # my part
 
-question = typed if typed else listen()
-answer = ask_teddy(question)
-speak(answer)</code></div>
+                question = typed if typed else listen()
+                answer = ask_teddy(question)
+                speak(answer)</code></div>
 
             <p>
                 My program only talks to the LLM through the
@@ -427,13 +429,16 @@ speak(answer)</code></div>
             </p>
 
             <ul class="devlog-list">
-                <li>The operator presses Enter to start and stop listening. This is simple, and the teddy does not pick up background noise all the time.</li>
-                <li>The operator can also type a sentence instead of using the microphone, in case the speech recognition mishears the child.</li>
+                <li>The operator presses Enter to start and stop listening. This is simple, and the teddy does not pick
+                    up background noise all the time.</li>
+                <li>The operator can also type a sentence instead of using the microphone, in case the speech
+                    recognition mishears the child.</li>
             </ul>
 
             <figure class="devlog-image devlog-image-shot">
 
-                <img src="images/Sprint2-first-run.png" alt="Terminal showing the project folder with the ai folder and the first run of the teddy">
+                <img src="images/Sprint2-first-run.png"
+                    alt="Terminal showing the project folder with the ai folder and the first run of the teddy">
 
                 <figcaption>
                     Figure 3. My project folder, with the three files I
@@ -446,7 +451,8 @@ speak(answer)</code></div>
 
             <figure class="devlog-image devlog-image-shot">
 
-                <img src="images/Sprint2-full-conversation.png" alt="Terminal showing a conversation between a child and the teddy, with timings">
+                <img src="images/Sprint2-full-conversation.png"
+                    alt="Terminal showing a conversation between a child and the teddy, with timings">
 
                 <figcaption>
                     Figure 4. A full conversation with the teddy. The teddy
@@ -509,7 +515,8 @@ speak(answer)</code></div>
 
             <figure class="devlog-image devlog-image-shot">
 
-                <img src="images/Sprint2-teddy-daddy.png" alt="Terminal where the speech recognition wrote 'Hi daddy' and the teddy answered 'I'm Teddy, not daddy'">
+                <img src="images/Sprint2-teddy-daddy.png"
+                    alt="Terminal where the speech recognition wrote 'Hi daddy' and the teddy answered 'I'm Teddy, not daddy'">
 
                 <figcaption>
                     Figure 5. I said "Teddy" and the speech recognition
@@ -541,37 +548,34 @@ speak(answer)</code></div>
                 on my own laptop with my own voice.
             </p>
 
-            
-        <h3>What the user test tells me</h3>
+            <h3>What the user test tells me</h3>
 
             <p>
-                During Society 5.0, our group tested the Teddy concept
-                with people who were present at the event. More people
-                interacted with Teddy, but we received feedback from
-                five testers, who were students and teachers. Since
-                five responses are a small sample, I see the results
-                as signals rather than proof. Some testers had also
-                seen our presentation beforehand, which may have
-                influenced their answers.
+                In Society 5.0 our group tested the Teddy concept
+                with five people. Five is very few, so the answers
+                are signals and not proof. The testers were probably
+                adults or teenagers and not children, and they seemed
+                to know Teddy from our presentation, which can
+                influence their answers.
             </p>
 
             <ul class="devlog-list">
                 <li>Three of the five had mixed feelings about Teddy remembering things.</li>
                 <li>Most felt only a little bit understood by Teddy.</li>
                 <li>Teddy being disappointed when the conversation ended hardly had an effect.</li>
-                <li>Several testers said that helping becomes manipulating when the AI starts steering you, makes you doubt yourself, or pretends to have emotions.</li>
-                <li>The uncomfortable moments were about Teddy replacing a parent and about who can see the data, not about the conversation itself.</li>
+                <li>Several testers said that helping becomes manipulating when the AI starts steering you, makes you
+                    doubt yourself, or pretends to have emotions.</li>
+                <li>The uncomfortable moments were about Teddy replacing a parent and about who can see the data, not
+                    about the conversation itself.</li>
             </ul>
 
             <p>
-                From participating in this test, I realised that a voice
-                that listens and answers can make Teddy feel more real.
-                However, what Teddy remembers and who can access that
-                information matter just as much as the technology itself.
-                This is my personal interpretation of the feedback,
-                rather than a direct conclusion from the test results.
+                For my part, this makes me think that a voice that
+                listens and answers makes Teddy feel more real, and
+                that what Teddy remembers and who can see it matters
+                as much as the technology. This is my own idea and
+                not a result from the data.
             </p>
-
 
             <h3>The teddy at the Society festival</h3>
 
@@ -582,7 +586,8 @@ speak(answer)</code></div>
 
             <figure class="devlog-image devlog-image-shot devlog-image-portrait">
 
-                <img src="images/Sprint2-teddy-cable.jpeg" alt="Black cables coming out of an opening in the side of the teddy">
+                <img src="images/Sprint2-teddy-cable.jpeg"
+                    alt="Black cables coming out of an opening in the side of the teddy">
 
                 <figcaption>
                     Figure 6. The cables inside the teddy.
@@ -592,7 +597,8 @@ speak(answer)</code></div>
 
             <figure class="devlog-image devlog-image-shot devlog-image-portrait">
 
-                <img src="images/Sprint2-cardboard-model.jpeg" alt="A small cardboard model of a room with a paper teddy standing on a box">
+                <img src="images/Sprint2-cardboard-model.jpeg"
+                    alt="A small cardboard model of a room with a paper teddy standing on a box">
 
                 <figcaption>
                     Figure 7. A small cardboard model of a room with a
@@ -603,7 +609,8 @@ speak(answer)</code></div>
 
             <figure class="devlog-image devlog-image-shot devlog-image-portrait">
 
-                <img src="images/Sprint2-storyboard-emma.jpeg" alt="A six-panel storyboard in Dutch about a girl called Emma and her teddy">
+                <img src="images/Sprint2-storyboard-emma.jpeg"
+                    alt="A six-panel storyboard in Dutch about a girl called Emma and her teddy">
 
                 <figcaption>
                     Figure 8. A storyboard (in Dutch) about Emma and Teddy.
@@ -623,7 +630,8 @@ speak(answer)</code></div>
             </p>
 
             <ul class="devlog-list">
-                <li>Look for other means for the old model, for example a baby monitor, so that it becomes more playful.</li>
+                <li>Look for other means for the old model, for example a baby monitor, so that it becomes more playful.
+                </li>
                 <li>Make sure there is more play in it for the child, for example lights.</li>
                 <li>Maybe add an interaction. It does not necessarily have to be a screen.</li>
             </ul>
@@ -653,9 +661,12 @@ speak(answer)</code></div>
             <h3>What did I learn?</h3>
 
             <ul class="devlog-list">
-                <li>How the parts of a voice assistant fit together: audio to text, text to an answer, and the answer back to audio.</li>
-                <li>How to work with a Python virtual environment, install packages and run programs from the terminal.</li>
-                <li>That you can build a bigger system from small files that each do one job, and reuse a teammate's code without changing it.</li>
+                <li>How the parts of a voice assistant fit together: audio to text, text to an answer, and the answer
+                    back to audio.</li>
+                <li>How to work with a Python virtual environment, install packages and run programs from the terminal.
+                </li>
+                <li>That you can build a bigger system from small files that each do one job, and reuse a teammate's
+                    code without changing it.</li>
                 <li>That measuring each step shows where the slowness really is.</li>
             </ul>
 
@@ -682,14 +693,429 @@ speak(answer)</code></div>
 
             <ul class="devlog-list">
                 <li>The sound is played with <code>afplay</code>, which only works on macOS.</li>
-                <li>The operator has to press Enter to start and stop recording. It would be more natural if the teddy noticed by itself when the child stops talking.</li>
+                <li>The operator has to press Enter to start and stop recording. It would be more natural if the teddy
+                    noticed by itself when the child stops talking.</li>
                 <li>A short sentence like "Hmm, let me think!" could cover the waiting time.</li>
-                <li>Make the teddy better at understanding its own name, and look at the feedback about lights and a different kind of interaction.</li>
+                <li>Make the teddy better at understanding its own name, and look at the feedback about lights and a
+                    different kind of interaction.</li>
                 <li>I still have to try it with a child's voice and with the real speaker and teddy.</li>
                 <li>I have not tested separately whether the answers are suitable for children aged 3 to 7.</li>
             </ul>
 
         </section>
+
+        <!-- SPRINT 3 -->
+
+        <section class="devlog-section" id="sprint3">
+
+            <p class="eyebrow">03 / SPRINT 3</p>
+
+            <h2>Making Teddy Age-Aware</h2>
+
+            <p class="devlog-meta">
+                AI implementation · Two age groups, a friendly opening and a personality for Teddy
+            </p>
+
+            <p>
+                In sprint 3 I worked on how Teddy talks to different
+                children. A child of 3 and a child of 7 are very
+                different, so Teddy should not talk to both in the
+                same way. My job was to let Teddy find out the age
+                of the child and then change how he speaks and what
+                he talks about.
+            </p>
+
+            <h3>My part of the system</h3>
+
+            <p>
+                A teammate (Hibba) is working on the dark side of
+                Teddy, like manipulation and remembering people.
+                My part is the friendly side: Teddy has to feel
+                right for each age, so that the child stays interested.
+                We agreed that the age group and the name of the child
+                are the things my part gives to her part.
+            </p>
+
+            <h3>The idea: two age groups</h3>
+
+            <p>
+                We use two groups. Ages 3 and 4 are one group and
+                ages 6 and 7 are the other. A 5-year-old could go either
+                way, so I made a choice: 4 and younger is the young
+                group and 5 and older is the older group. Telling a
+                3-year-old from a 4-year-old is not realistic, so I
+                kept it to two groups.
+            </p>
+
+            <div class="devlog-table-wrap">
+                <table class="devlog-table">
+                    <thead>
+                        <tr>
+                            <th>Group</th>
+                            <th>How Teddy talks</th>
+                            <th>What Teddy talks about</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Young (3-4)</td>
+                            <td>Very short sentences, simple words, playful and a bit silly.</td>
+                            <td>Paw Patrol, animals, dinosaurs, music, fairy tales, superheroes.</td>
+                        </tr>
+                        <tr>
+                            <td>Older (5-7)</td>
+                            <td>Short clear sentences, a bit cooler, asks "why" and "what if".</td>
+                            <td>Roblox, building games, sports, adventures, superheroes.</td>
+                        </tr>
+                        <tr>
+                            <td>Unknown</td>
+                            <td>Simple and friendly, until Teddy knows the age.</td>
+                            <td>A wide mix of topics.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>
+                The interests come from my own idea of what children
+                of these ages like: older children are more into Roblox,
+                younger children more into Paw Patrol, and both like
+                superheroes. I have not checked this with research yet.
+            </p>
+
+            <h3>Step 1: The age tracker</h3>
+
+            <p>
+                I made a new file, <code>ai/age_profile.py</code>. It
+                has a class called <code>AgeTracker</code> that works
+                like a scoreboard with two columns, "young" and "older".
+                Every time the child says something, points are added.
+            </p>
+
+            <div class="devlog-code"><code>m = AGE_PATTERN.search(t) or BARE_AGE.match(t)
+                if m:
+                ...
+                self.scores["young" if age &lt;= 4 else "older"] += 3
+        
+                for w in YOUNG_WORDS:
+                if w in t:
+                self.scores["young"] += 1</code></div>
+
+            <ul class="devlog-list">
+                <li>Saying the age ("I'm 7", "four") gives 3 points, because it is the most reliable signal.</li>
+                <li>A keyword like "paw patrol" (young) or "roblox" (older) gives 1 point.</li>
+                <li>A long message gives only 0.3 points, because it is a weak signal.</li>
+                <li>Teddy only picks a group when one side is at least 2 points ahead, so he does not switch style after
+                    one word.</li>
+            </ul>
+
+            <h3>Step 2: Connecting it to Teddy</h3>
+
+            <p>
+                The language model does not change by itself, so the
+                tracker works through the prompt. For each age group I
+                wrote a few sentences about how to speak and what to
+                talk about. These sentences are added to Teddy's
+                instructions on every turn, together with the
+                conversation memory that was already there.
+            </p>
+
+            <div class="devlog-flow">
+                Child speaks → STT → <strong>Age tracker</strong> →
+                Instructions + age group text + memory → LLM →
+                TTS → Child hears the answer
+            </div>
+
+            <p>
+                This means the style of each age group is just text,
+                and I can change it without changing the logic. In
+                sprint 2 I did not change my teammate's code. This
+                time I did have to change <code>llm.py</code>, because
+                that is where the prompt is made. I tested this first
+                by typing in the terminal with
+                <code>python -m ai.llm</code>.
+            </p>
+
+            <h3>Changing the plan: asking the name and age</h3>
+
+            <p>
+                At first Teddy had to find out the age without asking.
+                When he asked "How old are you?" in his first answer it
+                felt like filling in a form, so I changed it to fun
+                questions. But a child who only says "yes" and "not
+                really" does not give much information, and Teddy often
+                stayed on "unknown".
+            </p>
+
+            <p>
+                So with my team we decided to keep the same model and
+                let Teddy ask the age at the start, in a friendly way.
+                My idea was to ask the name first, and then react to
+                the name before asking the age.
+            </p>
+
+            <div class="devlog-flow">
+                Teddy: "Hi, I am Teddy! What is your name?" →
+                Child: "Emma" →
+                Teddy: "What a lovely name, Emma! How old are you?" →
+                Child: "Four" → Teddy talks in the young style
+            </div>
+
+            <p>
+                These first two sentences are written in the code, not
+                made by the model. That way they always happen in the
+                same order. If the child does not say a name, Teddy asks
+                again in a different way (at most two times). If the
+                child does not say an age, he asks once with "How many
+                candles were on your last birthday cake?" and then just
+                goes on. If the child already says the age in the first
+                answer, Teddy skips the age question.
+            </p>
+
+            <!--
+                    <figure class="devlog-image devlog-image-shot">
+                        <img src="images/Sprint3-opening.png" alt="Terminal showing Teddy asking the name and then the age">
+                        <figcaption>
+                            Figure TODO. The opening conversation (name, then age).
+                        </figcaption>
+                    </figure>
+                    -->
+
+            <h3>Problems I ran into</h3>
+
+            <p>
+                <strong>Short answers made Teddy think the child was
+                    young.</strong> In my first version a short message gave
+                points to "young". In a test, the group became "young"
+                after a plain "yes", without any real reason. Short
+                answers are normal for every age, so I removed that rule.
+            </p>
+
+            <figure class="devlog-image devlog-image-shot">
+
+                <img src="images/Sprint3-short-answers.png"
+                    alt="Terminal where the age group changes to young after the child only types yes">
+
+                <figcaption>
+                    Figure 9. Before the fix: after the child only typed "yes", the group changed to young, without any
+                    real reason.
+                </figcaption>
+
+            </figure>
+
+            <p>
+                <strong>Too many random questions.</strong> Teddy asked a
+                question in every answer, jumped to new topics and once
+                called himself "Buddy". I told him in the instructions to
+                stay on the topic and that his name is Teddy. A small model
+                is bad at counting, so I moved the question timing to the
+                code: on some turns it tells Teddy not to ask a question at all.
+            </p>
+
+            <figure class="devlog-image devlog-image-shot">
+
+                <img src="images/Sprint3-random-questions.png"
+                    alt="Terminal where Teddy calls himself Buddy and asks a question in every answer">
+
+                <figcaption>
+                    Figure 10. Before the fix: Teddy calls himself Buddy, asks a question in every answer, and the last
+                    question ("Do you play with a ball or kick it?") does not make sense.
+                </figcaption>
+
+            </figure>
+
+            <p>
+                <strong>Too focused on boys.</strong> Teddy kept talking
+                about superheroes. That was my own fault, because I put
+                superheroes first in the lists. Both groups like them,
+                but they should be one topic among many, so I added more
+                topics like dancing, drawing, animals and fairy tales, and
+                told Teddy never to assume if the child is a boy or a girl.
+            </p>
+
+            <figure class="devlog-image devlog-image-shot">
+
+                <img src="images/Sprint3-superheroes.png"
+                    alt="Terminal where Teddy starts with superheroes and asks a question in every answer">
+
+                <figcaption>
+                    Figure 11. Before the fix: Teddy starts with superheroes and asks a question in every answer, even
+                    when we talk about dolls ("Like a princess or a superhero?").
+                </figcaption>
+
+            </figure>
+
+            <p>
+                <strong>Teddy agreed with everything.</strong> He said
+                "I love that too" to almost everything the child said. I gave
+                Teddy a small personality with his own favourites (for
+                example green and penguins) and a rule not to copy the
+                child. This also makes him answer the same way every
+                time you ask.
+            </p>
+
+            <figure class="devlog-image devlog-image-shot">
+
+                <img src="images/Sprint3-copying-child.png"
+                    alt="Terminal where Teddy says Batman is my favorite too and I love red too">
+
+                <figcaption>
+                    Figure 12. Before the fix: Teddy copies the child ("Batman is my favorite too", "I love red too!")
+                    and says his favourite colour is blue.
+                </figcaption>
+
+            </figure>
+
+            <p>
+                <strong>Names were not found.</strong> My first name
+                finder only worked for one word, so "Hi, Emma" and a typo
+                like "my nameis lucas" gave no name. Speech recognition
+                also makes mistakes like this, so I made the name finder
+                remove greeting words and accept small typos.
+            </p>
+
+            <p>
+                <strong>Creepy sentences.</strong> After the age, Teddy once
+                said "Four! That's so young! I love four-year-olds." That
+                is creepy, and he also said "so young" to a 5-year-old. I
+                added rules that Teddy never comments on the age or size of
+                the child and only says the number happily. I also gave him
+                a special instruction for the answer right after the age: react
+                shortly and then talk about something from the interests of
+                that age group.
+            </p>
+
+            <p>
+                <strong>The first answer after the age was slow.</strong>
+                The name and age questions are written in the code, so the
+                model is used for the first time after the age. That is
+                when Ollama loads the model. This is probably also what
+                happened with the 62.8 seconds in sprint 2. I added a
+                warm-up to the test mode and the setting
+                <code>keep_alive</code>, so the model stays loaded, but I
+                did not measure the effect yet.
+            </p>
+
+            <p>
+                <strong>Small code mistakes.</strong> I had an
+                <code>IndentationError</code> twice from pasting code in the
+                wrong place, and a <code>KeyError</code> because I deleted
+                a line from the age text. Now I check the spaces at the start of
+                the lines and replace a whole function instead of a few
+                lines.
+            </p>
+
+            <!--
+                    <figure class="devlog-image devlog-image-shot">
+                        <img src="images/Sprint3-creepy.png" alt="Terminal where Teddy says he loves four-year-olds">
+                        <figcaption>
+                            Figure TODO. Teddy saying "I love four-year-olds" before I fixed it.
+                        </figcaption>
+                    </figure>
+                    -->
+
+            <h3>What I tested</h3>
+
+            <p>
+                I tested with typed conversations in the terminal. I played
+                the child myself.
+            </p>
+
+            <div class="devlog-table-wrap">
+                <table class="devlog-table">
+                    <thead>
+                        <tr>
+                            <th>I typed</th>
+                            <th>What happened</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>"Hi, Emma" then "four"</td>
+                            <td>Teddy used the name and the group became young.</td>
+                        </tr>
+                        <tr>
+                            <td>"hi, my nameis lucas" then "i am seven"</td>
+                            <td>Teddy found the name and the group became older.</td>
+                        </tr>
+                        <tr>
+                            <td>"hi" three times</td>
+                            <td>Teddy asked for the name twice in different words and then asked the age.</td>
+                        </tr>
+                        <tr>
+                            <td>"mila" then "i don't know"</td>
+                            <td>Teddy asked about the birthday candles once. The group stayed unknown.</td>
+                        </tr>
+                        <tr>
+                            <td>"hi, i am mila, i am five"</td>
+                            <td>The age question was skipped and the group became older.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Working together</h3>
+
+            <p>
+                I wrote a README (<code>README_AGE_ADAPTATION.md</code>)
+                so that my teammates can set it up and run it on their own
+                laptop. It explains how the age detection works, how to
+                install everything, how to run it, which test chats to try
+                and what to do when an error comes up.
+            </p>
+
+            <h3>What did I learn?</h3>
+
+            <ul class="devlog-list">
+                <li>That a language model changes how it talks because of the text in its prompt, so I can design an age
+                    style with words.</li>
+                <li>That a small model does not follow every rule. Things like timing and order are more reliable when
+                    the code does them.</li>
+                <li>That testing with many different short chats showed problems I did not think of, like the model
+                    copying the child and mentioning the age in a creepy way.</li>
+                <li>That a bug can be a missing space at the start of a line, and that I should replace a whole function
+                    and not just a few lines.</li>
+            </ul>
+
+            <p>
+                I used an AI assistant (Claude) to help me plan this
+                feature and to understand and write the code step by
+                step. I ran and tested everything myself on my
+                laptop, and I can explain how each part works.
+            </p>
+
+            <h3>Reflection & next steps</h3>
+
+            <p>
+                In sprint 1 my storyboard was about an AI companion that
+                puts a child in a category based on information it collects.
+                In this sprint I built something that does this: Teddy
+                guesses the age group of a child. It makes Teddy friendlier,
+                but it is also data about a child, and it can be used for
+                manipulation, like keeping a child interested for longer.
+                That is something I want to talk about with my group. This
+                is my own idea and not a result from a test.
+            </p>
+
+            <p>
+                What is not done yet:
+            </p>
+
+            <ul class="devlog-list">
+                <li>I have not tested the new version with the microphone and the voice yet, only by typing. Speech
+                    recognition can mishear names and ages, for example "four" as "for".</li>
+                <li>I have to test my last changes again (no comments about the age, no mixing of Teddy's favourites
+                    into other topics).</li>
+                <li>I have not tested with a child, or whether the answers are suitable for each age.</li>
+                <li>The memory is only kept while the program runs. To remember the name and age group the next day,
+                    they have to be saved in a file. I have to agree with Hibba how to connect this to her part.</li>
+                <li>The keyword lists are short and English only, and the difference between the age styles can be
+                    bigger.</li>
+                <li>I have to check how fast the first answer is now, and run everything on the other laptop.</li>
+            </ul>
+
+        </section>
+
 
     </main>
 
