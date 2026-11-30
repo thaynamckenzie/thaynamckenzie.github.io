@@ -671,7 +671,7 @@
             </ul>
 
             <p>
-                I used an AI assistant (Claude) to help me understand
+                I used Claude and ChatGPT to help me understand
                 and write the code step by step. I ran and tested
                 everything myself on my laptop, and I can explain how
                 each part works.
@@ -777,10 +777,15 @@
             </div>
 
             <p>
-                The interests come from my own idea of what children
-                of these ages like: older children are more into Roblox,
-                younger children more into Paw Patrol, and both like
-                superheroes. I have not checked this with research yet.
+                I got the interests by asking three people around me who
+                have a child between 3 and 7: my aunt Eliane (her child
+                is 5), my friend Melissa (her child is 3) and my
+                neighbour Sarah (her child is 6). I also did a little
+                research myself. They told me that older children are
+                more into Roblox, younger children more into Paw Patrol,
+                and that both like superheroes. This is only three
+                children, so it is a small sample and it will not be
+                true for every child.
             </p>
 
             <h3>Step 1: The age tracker</h3>
@@ -793,20 +798,19 @@
             </p>
 
             <div class="devlog-code"><code>m = AGE_PATTERN.search(t) or BARE_AGE.match(t)
-                if m:
-                ...
-                self.scores["young" if age &lt;= 4 else "older"] += 3
-        
-                for w in YOUNG_WORDS:
-                if w in t:
-                self.scores["young"] += 1</code></div>
+if m:
+    ...
+    self.scores["young" if age &lt;= 4 else "older"] += 3
+
+for w in YOUNG_WORDS:
+    if w in t:
+        self.scores["young"] += 1</code></div>
 
             <ul class="devlog-list">
                 <li>Saying the age ("I'm 7", "four") gives 3 points, because it is the most reliable signal.</li>
                 <li>A keyword like "paw patrol" (young) or "roblox" (older) gives 1 point.</li>
                 <li>A long message gives only 0.3 points, because it is a weak signal.</li>
-                <li>Teddy only picks a group when one side is at least 2 points ahead, so he does not switch style after
-                    one word.</li>
+                <li>Teddy only picks a group when one side is at least 2 points ahead, so he does not switch style after one word.</li>
             </ul>
 
             <h3>Step 2: Connecting it to Teddy</h3>
@@ -873,19 +877,19 @@
             </p>
 
             <!--
-                    <figure class="devlog-image devlog-image-shot">
-                        <img src="images/Sprint3-opening.png" alt="Terminal showing Teddy asking the name and then the age">
-                        <figcaption>
-                            Figure TODO. The opening conversation (name, then age).
-                        </figcaption>
-                    </figure>
-                    -->
+            <figure class="devlog-image devlog-image-shot">
+                <img src="images/Sprint3-opening.png" alt="Terminal showing Teddy asking the name and then the age">
+                <figcaption>
+                    Figure TODO. The opening conversation (name, then age).
+                </figcaption>
+            </figure>
+            -->
 
             <h3>Problems I ran into</h3>
 
             <p>
                 <strong>Short answers made Teddy think the child was
-                    young.</strong> In my first version a short message gave
+                young.</strong> In my first version a short message gave
                 points to "young". In a test, the group became "young"
                 after a plain "yes", without any real reason. Short
                 answers are normal for every age, so I removed that rule.
@@ -893,12 +897,10 @@
 
             <figure class="devlog-image devlog-image-shot">
 
-                <img src="images/Sprint3-short-answers.png"
-                    alt="Terminal where the age group changes to young after the child only types yes">
+                <img src="images/Sprint3-short-answers.png" alt="Terminal where the age group changes to young after the child only types yes">
 
                 <figcaption>
-                    Figure 9. Before the fix: after the child only typed "yes", the group changed to young, without any
-                    real reason.
+                    Figure 9. Before the fix: after the child only typed "yes", the group changed to young, without any real reason.
                 </figcaption>
 
             </figure>
@@ -914,12 +916,10 @@
 
             <figure class="devlog-image devlog-image-shot">
 
-                <img src="images/Sprint3-random-questions.png"
-                    alt="Terminal where Teddy calls himself Buddy and asks a question in every answer">
+                <img src="images/Sprint3-random-questions.png" alt="Terminal where Teddy calls himself Buddy and asks a question in every answer">
 
                 <figcaption>
-                    Figure 10. Before the fix: Teddy calls himself Buddy, asks a question in every answer, and the last
-                    question ("Do you play with a ball or kick it?") does not make sense.
+                    Figure 10. Before the fix: Teddy calls himself Buddy, asks a question in every answer, and the last question ("Do you play with a ball or kick it?") does not make sense.
                 </figcaption>
 
             </figure>
@@ -935,12 +935,10 @@
 
             <figure class="devlog-image devlog-image-shot">
 
-                <img src="images/Sprint3-superheroes.png"
-                    alt="Terminal where Teddy starts with superheroes and asks a question in every answer">
+                <img src="images/Sprint3-superheroes.png" alt="Terminal where Teddy starts with superheroes and asks a question in every answer">
 
                 <figcaption>
-                    Figure 11. Before the fix: Teddy starts with superheroes and asks a question in every answer, even
-                    when we talk about dolls ("Like a princess or a superhero?").
+                    Figure 11. Before the fix: Teddy starts with superheroes and asks a question in every answer, even when we talk about dolls ("Like a princess or a superhero?").
                 </figcaption>
 
             </figure>
@@ -956,12 +954,10 @@
 
             <figure class="devlog-image devlog-image-shot">
 
-                <img src="images/Sprint3-copying-child.png"
-                    alt="Terminal where Teddy says Batman is my favorite too and I love red too">
+                <img src="images/Sprint3-copying-child.png" alt="Terminal where Teddy says Batman is my favorite too and I love red too">
 
                 <figcaption>
-                    Figure 12. Before the fix: Teddy copies the child ("Batman is my favorite too", "I love red too!")
-                    and says his favourite colour is blue.
+                    Figure 12. Before the fix: Teddy copies the child ("Batman is my favorite too", "I love red too!") and says his favourite colour is blue.
                 </figcaption>
 
             </figure>
@@ -1006,13 +1002,13 @@
             </p>
 
             <!--
-                    <figure class="devlog-image devlog-image-shot">
-                        <img src="images/Sprint3-creepy.png" alt="Terminal where Teddy says he loves four-year-olds">
-                        <figcaption>
-                            Figure TODO. Teddy saying "I love four-year-olds" before I fixed it.
-                        </figcaption>
-                    </figure>
-                    -->
+            <figure class="devlog-image devlog-image-shot">
+                <img src="images/Sprint3-creepy.png" alt="Terminal where Teddy says he loves four-year-olds">
+                <figcaption>
+                    Figure TODO. Teddy saying "I love four-year-olds" before I fixed it.
+                </figcaption>
+            </figure>
+            -->
 
             <h3>What I tested</h3>
 
@@ -1067,22 +1063,11 @@
             <h3>What did I learn?</h3>
 
             <ul class="devlog-list">
-                <li>That a language model changes how it talks because of the text in its prompt, so I can design an age
-                    style with words.</li>
-                <li>That a small model does not follow every rule. Things like timing and order are more reliable when
-                    the code does them.</li>
-                <li>That testing with many different short chats showed problems I did not think of, like the model
-                    copying the child and mentioning the age in a creepy way.</li>
-                <li>That a bug can be a missing space at the start of a line, and that I should replace a whole function
-                    and not just a few lines.</li>
+                <li>That a language model changes how it talks because of the text in its prompt, so I can design an age style with words.</li>
+                <li>That a small model does not follow every rule. Things like timing and order are more reliable when the code does them.</li>
+                <li>That testing with many different short chats showed problems I did not think of, like the model copying the child and mentioning the age in a creepy way.</li>
+                <li>That a bug can be a missing space at the start of a line, and that I should replace a whole function and not just a few lines.</li>
             </ul>
-
-            <p>
-                I used an AI assistant (Claude) to help me plan this
-                feature and to understand and write the code step by
-                step. I ran and tested everything myself on my
-                laptop, and I can explain how each part works.
-            </p>
 
             <h3>Reflection & next steps</h3>
 
@@ -1098,21 +1083,16 @@
             </p>
 
             <p>
-                What is not done yet:
+                I also did a lot of testing in this sprint. After almost
+                every change I had to type new test chats to see if it
+                worked, and the answers are different every time. This
+                was quite tiring, but the testing is how I found most of
+                the problems in this sprint.
             </p>
 
-            <ul class="devlog-list">
-                <li>I have not tested the new version with the microphone and the voice yet, only by typing. Speech
-                    recognition can mishear names and ages, for example "four" as "for".</li>
-                <li>I have to test my last changes again (no comments about the age, no mixing of Teddy's favourites
-                    into other topics).</li>
-                <li>I have not tested with a child, or whether the answers are suitable for each age.</li>
-                <li>The memory is only kept while the program runs. To remember the name and age group the next day,
-                    they have to be saved in a file. I have to agree with Hibba how to connect this to her part.</li>
-                <li>The keyword lists are short and English only, and the difference between the age styles can be
-                    bigger.</li>
-                <li>I have to check how fast the first answer is now, and run everything on the other laptop.</li>
-            </ul>
+            <p>
+                What is not done yet:
+            </p>
 
         </section>
 
