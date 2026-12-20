@@ -1,24 +1,28 @@
-/* GENERAL RESET */
 
+Style
+ · CSS
+ 
+/* GENERAL RESET */
+ 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
-
+ 
 html {
     scroll-behavior: smooth;
 }
-
+ 
 body {
     background: #101010;
     color: #f2f0ed;
     font-family: Arial, sans-serif;
     line-height: 1.7;
 }
-
+ 
 /* HEADER */
-
+ 
 header {
     display: flex;
     justify-content: space-between;
@@ -26,86 +30,86 @@ header {
     padding: 30px 8%;
     border-bottom: 1px solid #292929;
 }
-
+ 
 .logo {
     font-size: 25px;
     font-weight: bold;
     color: white;
     text-decoration: none;
 }
-
+ 
 nav {
     display: flex;
     gap: 30px;
 }
-
+ 
 nav a, .project a {
     color: #aaa;
     text-decoration: none;
 }
-
+ 
 nav a:hover, .project a:hover {
     color: white;
 }
-
+ 
 /* MAIN CONTENT */
-
+ 
 main {
     max-width: 1100px;
     margin: auto;
     padding: 0 8%;
 }
-
+ 
 h1 {
     font-size: clamp(48px, 8vw, 90px);
     line-height: 1.1;
     margin-bottom: 30px;
 }
-
+ 
 h1 span {
     color: #a58bff;
 }
-
+ 
 h2 {
     font-size: 36px;
     margin-bottom: 25px;
 }
-
+ 
 h3 {
     font-size: 27px;
     margin: 35px 0 15px;
 }
-
+ 
 .eyebrow {
     color: #a58bff;
     font-size: 12px;
     letter-spacing: 3px;
     margin-bottom: 20px;
 }
-
+ 
 .intro {
     color: #aaa;
     max-width: 500px;
     margin-bottom: 35px;
 }
-
+ 
 section:not(.hero):not(.devlog-hero) {
     padding: 90px 0;
     border-top: 1px solid #292929;
 }
-
+ 
 section p:not(.eyebrow) {
     color: #aaa;
     max-width: 750px;
     margin-bottom: 20px;
 }
-
+ 
 /* PROJECT PAGE */
-
+ 
 .hero {
     padding: 140px 0;
 }
-
+ 
 .button {
     display: inline-block;
     padding: 12px 22px;
@@ -115,7 +119,7 @@ section p:not(.eyebrow) {
     border-radius: 4px;
     font-weight: bold;
 }
-
+ 
 .project {
     margin-top: 35px;
     padding: 35px;
@@ -123,86 +127,90 @@ section p:not(.eyebrow) {
     border: 1px solid #292929;
     border-radius: 8px;
 }
-
+ 
 .project-number {
     color: #a58bff !important;
     font-size: 12px;
     letter-spacing: 2px;
 }
-
+ 
 .project a {
     display: inline-block;
     margin-top: 20px;
 }
-
+ 
 /* DEVLOG INTRODUCTION */
-
+ 
 .devlog-hero {
     padding: 110px 0 80px;
 }
-
+ 
 .devlog-meta {
     color: #777 !important;
     font-size: 13px;
     margin-top: 15px;
 }
-
+ 
 /* DEVLOG SECTIONS */
-
+ 
 .devlog-section {
     padding: 65px 0;
     border-top: 1px solid #292929;
 }
-
+ 
 .devlog-section h3 {
     font-size: 22px;
     margin: 45px 0 15px;
 }
-
+ 
 .devlog-section ul {
     margin: 20px 0 30px 25px;
     color: #aaa;
 }
-
+ 
 .devlog-section li {
     margin-bottom: 8px;
 }
-
+ 
 .devlog-section strong {
     color: #f2f0ed;
 }
-
-.devlog-section li a {
+ 
+.devlog-section li a,
+.devlog-section p a,
+.devlog-table td a {
     color: #a58bff;
 }
-
-.devlog-section li a:hover {
+ 
+.devlog-section li a:hover,
+.devlog-section p a:hover,
+.devlog-table td a:hover {
     color: white;
 }
-
+ 
 /* DEVLOG IMAGES - GENERAL */
-
+ 
 .devlog-image {
     margin: 35px 0;
     max-width: 850px;
 }
-
+ 
 .devlog-image img {
     width: 100%;
     height: auto;
     display: block;
     transition: transform 0.3s ease;
 }
-
+ 
 .devlog-image figcaption {
     color: #f2f0ed;
     font-size: 12px;
     margin-top: 15px;
     line-height: 1.7;
 }
-
+ 
 /* STORYBOARD IMAGE */
-
+ 
 .storyboard-image {
     background: #8E70FA;
     padding: 18px;
@@ -210,32 +218,32 @@ section p:not(.eyebrow) {
     border: 1px solid #a58bff;
     box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
 }
-
+ 
 .storyboard-image img {
     border-radius: 4px;
 }
-
+ 
 /* DARK VALUES TABLE */
-
+ 
 .table-image {
     background: #8E70FA;
     padding: 14px;
     border: 1px solid #383838;
     border-radius: 10px;
 }
-
+ 
 .table-image img {
     border-radius: 4px;
 }
-
+ 
 /* IMAGE HOVER */
-
+ 
 .devlog-image:hover img {
     transform: scale(1.01);
 }
-
+ 
 /* SPRINT 2: SCREENSHOTS AND PHOTOS */
-
+ 
 .devlog-image-shot {
     background: #8E70FA;
     padding: 14px;
@@ -243,27 +251,27 @@ section p:not(.eyebrow) {
     border-radius: 10px;
     box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
 }
-
+ 
 .devlog-image-shot img {
     border-radius: 4px;
 }
-
+ 
 .devlog-image-shot figcaption code {
     color: #ffffff;
 }
-
+ 
 .devlog-image-portrait {
     max-width: 450px;
 }
-
+ 
 /* SPRINT 2: CODE, FLOW LINE AND TABLES */
-
+ 
 .devlog-section code {
     font-family: "SF Mono", Menlo, Consolas, monospace;
     font-size: 0.9em;
     color: #d7cbff;
 }
-
+ 
 .devlog-code {
     max-width: 750px;
     margin: 20px 0 30px;
@@ -274,13 +282,13 @@ section p:not(.eyebrow) {
     overflow-x: auto;
     line-height: 1.6;
 }
-
+ 
 .devlog-code code {
     color: #d9d6d1;
     font-size: 13px;
     white-space: pre;
 }
-
+ 
 .devlog-flow {
     max-width: 750px;
     margin: 25px 0 30px;
@@ -291,19 +299,19 @@ section p:not(.eyebrow) {
     color: #d9d6d1;
     font-size: 15px;
 }
-
+ 
 .devlog-table-wrap {
     max-width: 850px;
     margin: 25px 0 35px;
     overflow-x: auto;
 }
-
+ 
 .devlog-table {
     width: 100%;
     border-collapse: collapse;
     font-size: 14px;
 }
-
+ 
 .devlog-table th,
 .devlog-table td {
     text-align: left;
@@ -312,7 +320,7 @@ section p:not(.eyebrow) {
     border-bottom: 1px solid #292929;
     color: #aaa;
 }
-
+ 
 .devlog-table th {
     color: #f2f0ed;
     font-size: 12px;
@@ -320,13 +328,13 @@ section p:not(.eyebrow) {
     text-transform: uppercase;
     border-bottom: 1px solid #3a3a3a;
 }
-
+ 
 .devlog-table td:first-child {
     color: #f2f0ed;
 }
-
+ 
 /* FOOTER */
-
+ 
 footer {
     border-top: 1px solid #292929;
     padding: 30px 8%;
@@ -334,44 +342,45 @@ footer {
     color: #777;
     font-size: 13px;
 }
-
+ 
 /* MOBILE */
-
+ 
 @media (max-width: 600px) {
     header {
         padding: 20px 6%;
     }
-
+ 
     nav {
         gap: 14px;
         font-size: 13px;
     }
-
+ 
     main {
         padding: 0 6%;
     }
-
+ 
     .hero {
         padding: 100px 0;
     }
-
+ 
     .devlog-hero {
         padding: 80px 0 60px;
     }
-
+ 
     section:not(.hero):not(.devlog-hero) {
         padding: 55px 0;
     }
-
+ 
     .storyboard-image {
         padding: 10px;
     }
-
+ 
     .table-image {
         padding: 8px;
     }
-
+ 
     .devlog-image-shot {
         padding: 8px;
     }
 }
+Claude finished the response
