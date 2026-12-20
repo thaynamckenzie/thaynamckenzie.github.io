@@ -1,4 +1,3 @@
-
 /* GENERAL RESET */
 
 * {
@@ -171,6 +170,14 @@ section p:not(.eyebrow) {
 
 .devlog-section strong {
     color: #f2f0ed;
+}
+
+.devlog-section li a {
+    color: #a58bff;
+}
+
+.devlog-section li a:hover {
+    color: white;
 }
 
 /* DEVLOG IMAGES - GENERAL */
