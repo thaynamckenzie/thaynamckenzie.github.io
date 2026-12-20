@@ -20,6 +20,7 @@
             <a href="#sprint1">Sprint 1</a>
             <a href="#sprint2">Sprint 2</a>
             <a href="#sprint3">Sprint 3</a>
+            <a href="#sprint4">Sprint 4</a>
         </nav>
     </header>
 
@@ -798,13 +799,13 @@
             </p>
 
             <div class="devlog-code"><code>m = AGE_PATTERN.search(t) or BARE_AGE.match(t)
-if m:
-    ...
-    self.scores["young" if age &lt;= 4 else "older"] += 3
+            if m:
+            ...
+            self.scores["young" if age &lt;= 4 else "older"] += 3
 
-for w in YOUNG_WORDS:
-    if w in t:
-        self.scores["young"] += 1</code></div>
+            for w in YOUNG_WORDS:
+            if w in t:
+            self.scores["young"] += 1</code></div>
 
             <ul class="devlog-list">
                 <li>Saying the age ("I'm 7", "four") gives 3 points, because it is the most reliable signal.</li>
@@ -1082,6 +1083,199 @@ for w in YOUNG_WORDS:
             </p>
 
         </section>
+
+        <!-- SPRINT 4 -->
+
+        <section class="devlog-section" id="sprint4">
+
+            <p class="eyebrow">04 / SPRINT 4</p>
+
+            <h2>Research: Shaping a Child's Personality</h2>
+
+            <p class="devlog-meta">
+                Research · Personality traits and the parent dashboard
+            </p>
+
+            <p>
+                In sprint 4 our group decided that parents can use a
+                dashboard to choose what Teddy encourages in everyday
+                conversations. We split this in two. Hibba researches the
+                interests of the child. I researched the personality side.
+                This is the dark part of the concept: a parent uses the
+                teddy to influence who their child becomes.
+            </p>
+
+            <h3>My user story</h3>
+
+            <div class="devlog-flow">
+                As a parent, I want to be able to choose personality traits
+                that Teddy encourages during everyday conversations with my
+                child, so that I can influence and guide my child's
+                personality development in a way that aligns with my
+                preferences.
+            </div>
+
+            <h3>The research question</h3>
+
+            <p>
+                <strong>How can an AI companion influence the personality
+                    development of children between 3 and 7, and which
+                    limits belong there if parents choose the
+                    traits?</strong>
+            </p>
+
+            <p>
+                The traits parents can choose from are curiosity,
+                creativity, helpfulness, independence and perseverance.
+                I did not research each trait in depth. I looked at the
+                general picture and at what I could find for each trait.
+                The full research is written in Dutch.
+            </p>
+
+            <h3>What I found</h3>
+
+            <div class="devlog-table-wrap">
+                <table class="devlog-table">
+                    <thead>
+                        <tr>
+                            <th>Trait</th>
+                            <th>Study</th>
+                            <th>What they found</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Curiosity</td>
+                            <td>Gordon et al. (2015)</td>
+                            <td>After playing with a curious robot, some measures of curiosity were higher and others were
+                                not.</td>
+                        </tr>
+                        <tr>
+                            <td>Creativity</td>
+                            <td>Ali et al. (2021)</td>
+                            <td>169 children (5-10) came up with more ideas and drew higher-scored drawings with a creative
+                                robot.</td>
+                        </tr>
+                        <tr>
+                            <td>Helpfulness</td>
+                            <td>Peter et al. (2021)</td>
+                            <td>61 children (8-10) gave away more stickers next to a very helpful robot. One behaviour in one
+                                game.</td>
+                        </tr>
+                        <tr>
+                            <td>Independence</td>
+                            <td>Hughes et al. (2018)</td>
+                            <td>I found no study with AI or robots. This study is only about parents.</td>
+                        </tr>
+                        <tr>
+                            <td>Perseverance</td>
+                            <td>Park et al. (2017)</td>
+                            <td>40 children (5-9) scored higher on a growth mindset test after a robot praised their effort
+                                (8.06 against 6.59).</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>
+                The most important finding is not in the table. Neppl et al.
+                (2010) followed 273 families from age 2 until the children
+                were 6 to 10, and found that temperament stays fairly
+                stable. So a parent cannot simply fill in a personality.
+                A robot can encourage behaviour that belongs to a trait,
+                but I found no proof that it changes the trait itself.
+            </p>
+
+            <h3>How strong is the evidence?</h3>
+
+            <ul class="devlog-list">
+                <li>The studies are small and short, often one session.</li>
+                <li>Almost all of them use children of 5 and older, so there is little for the 3 and 4 year olds.</li>
+                <li>They were done between 2015 and 2021 with social robots, before language models like ours.</li>
+                <li>Results were measured in one task, so it is unknown if they continue in daily life.</li>
+            </ul>
+
+            <p>
+                This means I can use the studies as a hint for Teddy, not
+                as proof.
+            </p>
+
+            <h3>What this means for Teddy</h3>
+
+            <p>
+                These are design ideas. I have not built or tested them.
+            </p>
+
+            <ul class="devlog-list">
+                <li>Teddy shows the behaviour himself, for example asking curious questions, giving a hint instead of the
+                    answer, or praising effort ("That was hard, and you kept trying!").</li>
+                <li>The dashboard says that Teddy <em>encourages</em> a trait. It does not promise that the child gets
+                    that trait.</li>
+                <li>Teddy always lets the child think first, also when the parent did not choose independence. This is
+                    still a question for the group.</li>
+            </ul>
+
+            <h3>The ethical risk</h3>
+
+            <p>
+                This connects to the Dark Values table from sprint 1:
+                Autonomy → Paternalism. The parent chooses and the child has no
+                say. A parent who picks perseverance may have a child who
+                is naturally careful or dreamy, and a child who is tired or
+                sad is pushed to keep going.
+            </p>
+
+            <p>
+                UNICEF (2026) warns that AI companions can lead to
+                dependence and can replace the human contact children need
+                to build empathy and resilience. Their report mainly looks
+                at older children and teenagers, not at children of 3 to 7.
+            </p>
+
+            <h3>What did I learn?</h3>
+
+            <ul class="devlog-list">
+                <li>That "shaping a personality" sounds easy in a dashboard, but the research says it is much less
+                    certain.</li>
+                <li>That I have to check how big a study is, how old the children are and what was measured before I can
+                    use it.</li>
+                <li>That a gap in the research (no study on independence) is also a result, and I should say it openly.
+                </li>
+            </ul>
+
+            <h3>Reflection & next steps</h3>
+
+            <p>
+                I used Claude to help me find and summarise the sources.
+                I still want to read the sources myself, so I can explain
+                every number in my own words.
+            </p>
+
+            <p>
+                What is not done yet:
+            </p>
+
+            <ul class="devlog-list">
+                <li>Combine my part with Hibba's research on interests into one dashboard idea.</li>
+                <li>Choose with the group which traits we really work out.</li>
+                <li>Show the ethical tension at the expo, for example with fictional conversations.</li>
+                <li>Nothing from this research is tested with children.</li>
+            </ul>
+
+            <h3>Sources</h3>
+
+            <ul class="devlog-list">
+                <li><a href="https://dspace.mit.edu/bitstreams/ad5aef64-8e94-42bf-9d42-f9b713f072f5/download">Gordon, Breazeal &amp; Engel (2015). Can children catch curiosity from a social robot?</a></li>
+                <li><a href="https://www.frontiersin.org/journals/robotics-and-ai/articles/10.3389/frobt.2021.673730/pdf">Ali et al. (2021). Social robots as creativity eliciting agents.</a></li>
+                <li><a href="https://pure.uva.nl/ws/files/87590941/1_s2.0_S0747563221000340_main.pdf">Peter, Kühne &amp; Barco (2021). Can social robots affect children's prosocial behavior?</a></li>
+                <li><a href="https://research.birmingham.ac.uk/portal/files/55168969/Hughes_Autonomy_Support_in_Toddlerhood_Journal_of_Family_Psychology.pdf">Hughes, Lindberg &amp; Devine (2018). Autonomy support in toddlerhood.</a></li>
+                <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6347975">Park et al. (2017). Growing growth mindset with a social robot peer.</a></li>
+                <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2902199">Neppl et al. (2010). Differential stability of temperament and personality from toddlerhood to middle childhood.</a></li>
+                <li><a href="https://www.unicef.org/media/181131/file/UNICEF-When-AI-becomes-friend-policy-brief-2026.pdf">UNICEF (2026). When AI becomes a friend.</a></li>
+            </ul>
+
+        </section>
+
 
 
     </main>
